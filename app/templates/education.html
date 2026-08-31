@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Education | Argon Bhujel{% endblock %}
+{% block canonical %}/education{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="container"><span class="section-tag">Learning</span><h1 class="section-title">Education</h1></div></div>
+<section class="section" style="padding-top:0;"><div class="container">
+<div class="education-card reveal">
+  <div class="edu-main">
+    <h3 class="edu-degree">{{ s.education_degree }}</h3>
+    <p class="edu-school">{{ s.education_school }}</p>
+    <span class="edu-year">{{ s.education_year }}</span>
+  </div>
+  <div class="edu-training">
+    <h4>Additional Training</h4>
+    <ul>{% for t in split_lines(s.education_training) %}<li>{{ t }}</li>{% endfor %}</ul>
+  </div>
+</div>
+</div></section>
+{% endblock %}

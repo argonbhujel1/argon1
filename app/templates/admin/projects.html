@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;">
+  <h1 style="margin:0;">Projects</h1>
+  <a href="{{ url_for('admin.project_new') }}" class="admin-btn">+ New Project</a>
+</div>
+<div class="admin-card" style="margin-top:1.25rem;overflow-x:auto;">
+  <table class="admin-table">
+    <thead><tr><th>Title</th><th>Category</th><th>Featured</th><th>Order</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for p in projects %}
+    <tr>
+      <td>{{ p.title }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ 'Yes' if p.is_featured else 'No' }}</td>
+      <td>{{ p.sort_order }}</td>
+      <td>
+        <a href="{{ url_for('admin.project_edit', pid=p.id) }}" class="admin-btn admin-btn-outline" style="padding:.3rem .6rem;">Edit</a>
+        <form method="post" action="{{ url_for('admin.project_delete', pid=p.id) }}" style="display:inline;" onsubmit="return confirm('Delete?');">
+          <button type="submit" class="admin-btn admin-btn-danger" style="padding:.3rem .6rem;">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

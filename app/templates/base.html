@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ s.site_title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ s.site_description }}{% endblock %}" />
+  <link rel="canonical" href="https://arganbhujel.info.np{% block canonical %}{% endblock %}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{% block og_title %}{{ s.site_title }}{% endblock %}" />
+  <meta property="og:description" content="{{ s.site_description }}" />
+  <meta property="og:image" content="{{ s.hero_photo }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="{{ url_for('main.index') }}" class="logo">ARGON<span>.</span>B</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="{{ url_for('main.index') }}" class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('main.about') }}" class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}">About</a>
+        <a href="{{ url_for('main.skills') }}" class="nav-link {% if request.endpoint == 'main.skills' %}active{% endif %}">Skills</a>
+        <a href="{{ url_for('main.experience') }}" class="nav-link {% if request.endpoint == 'main.experience' %}active{% endif %}">Experience</a>
+        <a href="{{ url_for('main.projects') }}" class="nav-link {% if request.endpoint == 'main.projects' %}active{% endif %}">Projects</a>
+        <a href="{{ url_for('main.services') }}" class="nav-link {% if request.endpoint == 'main.services' %}active{% endif %}">Services</a>
+        <a href="{{ url_for('main.education') }}" class="nav-link {% if request.endpoint == 'main.education' %}active{% endif %}">Education</a>
+        <a href="{{ url_for('main.contact') }}" class="nav-link {% if request.endpoint == 'main.contact' %}active{% endif %}">Contact</a>
+      </nav>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-primary nav-cta">Let's Talk</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p class="footer-copy">© 2026 Argon Bhujel. All Rights Reserved.</p>
+        <p class="footer-built">Built with HTML • CSS • JavaScript • Flask • Python</p>
+        <p class="footer-made">Made with ❤️ by <a href="{{ s.bam_link or 'https://github.com/argonbhujel1' }}" target="_blank" rel="noopener noreferrer" class="footer-bam">BAM DEVELOPERS</a></p>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+  {% block modals %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

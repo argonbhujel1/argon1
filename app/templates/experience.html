@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Experience | Argon Bhujel{% endblock %}
+{% block canonical %}/experience{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="container"><span class="section-tag">Career</span><h1 class="section-title">Experience</h1></div></div>
+<section class="section" style="padding-top:0;"><div class="container"><div class="timeline">
+{% for e in experiences %}
+<article class="timeline-item reveal">
+  <div class="timeline-marker"></div>
+  <div class="timeline-content">
+    <div class="timeline-header"><h3 class="timeline-title">{{ e.title }}</h3><span class="timeline-date">{{ e.date_range }}</span></div>
+    <p class="timeline-company">{% if e.company_url %}<a href="{{ e.company_url }}" target="_blank" rel="noopener noreferrer">{{ e.company }}</a>{% else %}{{ e.company }}{% endif %}</p>
+    <ul class="timeline-duties">{% for d in split_lines(e.duties) %}<li>{{ d }}</li>{% endfor %}</ul>
+  </div>
+</article>
+{% endfor %}
+</div></div></section>
+{% endblock %}

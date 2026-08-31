@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block title %}Login{% endblock %}
+{% block login %}
+<div class="login-wrap admin-card">
+  <h2 style="margin-top:0;">Admin Login</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  <form method="post" class="admin-form">
+    <label>Username</label>
+    <input type="text" name="username" required autofocus />
+    <label>Password</label>
+    <input type="password" name="password" required />
+    <p style="margin-top:1.25rem;"><button type="submit" class="admin-btn">Login</button></p>
+  </form>
+</div>
+{% endblock %}

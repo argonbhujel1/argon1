@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1 style="margin-top:0;">Site Settings</h1>
+<form method="post" class="admin-form admin-card">
+  <h2>Hero & About</h2>
+  <label>Hero Name</label><input name="hero_name" value="{{ settings.hero_name or '' }}" />
+  <label>Hero Roles</label><input name="hero_roles" value="{{ settings.hero_roles or '' }}" />
+  <label>Hero Intro</label><textarea name="hero_intro">{{ settings.hero_intro or '' }}</textarea>
+  <label>Hero Tech Line</label><input name="hero_tech" value="{{ settings.hero_tech or '' }}" />
+  <label>Hero Photo URL</label><input name="hero_photo" value="{{ settings.hero_photo or '' }}" />
+  <label>About Photo URL</label><input name="about_photo" value="{{ settings.about_photo or '' }}" />
+  <label>About Text (one paragraph per line)</label><textarea name="about_text" rows="8">{{ settings.about_text or '' }}</textarea>
+  <label>Location</label><input name="location" value="{{ settings.location or '' }}" />
+  <label>Availability</label><input name="availability" value="{{ settings.availability or '' }}" />
+  <h2 style="margin-top:1.5rem;">Contact</h2>
+  <label>Email Primary</label><input name="email_primary" value="{{ settings.email_primary or '' }}" />
+  <label>Email Secondary</label><input name="email_secondary" value="{{ settings.email_secondary or '' }}" />
+  <label>Phone 1</label><input name="phone_1" value="{{ settings.phone_1 or '' }}" />
+  <label>Phone 2</label><input name="phone_2" value="{{ settings.phone_2 or '' }}" />
+  <h2 style="margin-top:1.5rem;">Social</h2>
+  <label>GitHub</label><input name="github" value="{{ settings.github or '' }}" />
+  <label>LinkedIn</label><input name="linkedin" value="{{ settings.linkedin or '' }}" />
+  <label>Facebook</label><input name="facebook" value="{{ settings.facebook or '' }}" />
+  <label>Instagram</label><input name="instagram" value="{{ settings.instagram or '' }}" />
+  <label>YouTube</label><input name="youtube" value="{{ settings.youtube or '' }}" />
+  <label>BAM DEVELOPERS Link (footer click)</label><input name="bam_link" value="{{ settings.bam_link or '' }}" />
+  <h2 style="margin-top:1.5rem;">Gallery (photo URLs only — no coming soon)</h2>
+  <label>Gallery 1</label><input name="gallery_1" value="{{ settings.gallery_1 or '' }}" />
+  <label>Gallery 2</label><input name="gallery_2" value="{{ settings.gallery_2 or '' }}" />
+  <label>Gallery 3</label><input name="gallery_3" value="{{ settings.gallery_3 or '' }}" />
+  <label>Gallery 4</label><input name="gallery_4" value="{{ settings.gallery_4 or '' }}" />
+  <h2 style="margin-top:1.5rem;">Skills (comma-separated)</h2>
+  <label>Frontend</label><textarea name="skills_frontend">{{ settings.skills_frontend or '' }}</textarea>
+  <label>Backend</label><textarea name="skills_backend">{{ settings.skills_backend or '' }}</textarea>
+  <label>Database</label><textarea name="skills_database">{{ settings.skills_database or '' }}</textarea>
+  <label>Networking</label><textarea name="skills_network">{{ settings.skills_network or '' }}</textarea>
+  <label>Tools</label><textarea name="skills_tools">{{ settings.skills_tools or '' }}</textarea>
+  <h2 style="margin-top:1.5rem;">Education & Testimonial</h2>
+  <label>Degree</label><input name="education_degree" value="{{ settings.education_degree or '' }}" />
+  <label>School</label><input name="education_school" value="{{ settings.education_school or '' }}" />
+  <label>Year</label><input name="education_year" value="{{ settings.education_year or '' }}" />
+  <label>Training (one per line)</label><textarea name="education_training">{{ settings.education_training or '' }}</textarea>
+  <label>Testimonial</label><textarea name="testimonial">{{ settings.testimonial or '' }}</textarea>
+  <label>Testimonial Author</label><input name="testimonial_author" value="{{ settings.testimonial_author or '' }}" />
+  <label>Testimonial Meta</label><input name="testimonial_meta" value="{{ settings.testimonial_meta or '' }}" />
+  <label>Site Title</label><input name="site_title" value="{{ settings.site_title or '' }}" />
+  <label>Meta Description</label><textarea name="site_description">{{ settings.site_description or '' }}</textarea>
+  <p style="margin-top:1.5rem;"><button type="submit" class="admin-btn">Save All Settings</button></p>
+</form>
+{% endblock %}

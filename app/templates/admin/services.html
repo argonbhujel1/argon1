@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<h1 style="margin-top:0;">Services</h1>
+{% for svc in services %}
+<form method="post" class="admin-form admin-card">
+  <input type="hidden" name="action" value="update" />
+  <input type="hidden" name="id" value="{{ svc.id }}" />
+  <label>Title</label><input name="title" value="{{ svc.title }}" />
+  <label>Description</label><textarea name="description">{{ svc.description }}</textarea>
+  <label>Icon key</label><input name="icon" value="{{ svc.icon }}" />
+  <label>Sort</label><input type="number" name="sort_order" value="{{ svc.sort_order }}" />
+  <p><button type="submit" class="admin-btn">Update</button>
+  <button type="submit" name="action" value="delete" class="admin-btn admin-btn-danger" onclick="return confirm('Delete?');">Delete</button></p>
+</form>
+{% endfor %}
+<form method="post" class="admin-form admin-card">
+  <input type="hidden" name="action" value="add" />
+  <h2>Add Service</h2>
+  <label>Title</label><input name="title" required />
+  <label>Description</label><textarea name="description"></textarea>
+  <label>Icon</label><input name="icon" value="code" />
+  <label>Sort</label><input type="number" name="sort_order" value="0" />
+  <p><button type="submit" class="admin-btn">Add</button></p>
+</form>
+{% endblock %}

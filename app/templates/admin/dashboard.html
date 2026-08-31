@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 style="margin-top:0;">Dashboard</h1>
+<div class="stats">
+  <div class="stat"><strong>{{ proj_count }}</strong><span>Projects</span></div>
+  <div class="stat"><strong>{{ msg_count }}</strong><span>Unread messages</span></div>
+</div>
+<div class="admin-card" style="margin-top:1.5rem;">
+  <h2>Quick links</h2>
+  <p><a href="{{ url_for('admin.settings') }}" class="admin-btn">Edit Site Settings</a>
+  <a href="{{ url_for('admin.projects_list') }}" class="admin-btn admin-btn-outline">Manage Projects</a>
+  <a href="{{ url_for('admin.messages') }}" class="admin-btn admin-btn-outline">View Messages</a></p>
+</div>
+{% endblock %}

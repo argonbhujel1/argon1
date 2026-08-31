@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Admin{% endblock %} | Argon Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body class="admin-body">
+{% if current_user.is_authenticated %}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <h1>ARGON.B Admin</h1>
+    <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{{ url_for('admin.settings') }}" class="{% if request.endpoint == 'admin.settings' %}active{% endif %}">Site Settings</a>
+    <a href="{{ url_for('admin.projects_list') }}" class="{% if request.endpoint and 'project' in request.endpoint %}active{% endif %}">Projects</a>
+    <a href="{{ url_for('admin.services_manage') }}" class="{% if request.endpoint == 'admin.services_manage' %}active{% endif %}">Services</a>
+    <a href="{{ url_for('admin.experience_manage') }}" class="{% if request.endpoint == 'admin.experience_manage' %}active{% endif %}">Experience</a>
+    <a href="{{ url_for('admin.messages') }}" class="{% if request.endpoint == 'admin.messages' %}active{% endif %}">Messages</a>
+    <hr style="border-color:rgba(255,255,255,.08);margin:1rem 0;" />
+    <a href="{{ url_for('main.index') }}" target="_blank">View Site ↗</a>
+    <a href="{{ url_for('admin.logout') }}">Logout</a>
+  </aside>
+  <div class="admin-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+{% else %}
+{% block login %}{% endblock %}
+{% endif %}
+</body>
+</html>

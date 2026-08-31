@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Services | Argon Bhujel{% endblock %}
+{% block canonical %}/services{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="container"><span class="section-tag">What I Offer</span><h1 class="section-title">Services</h1></div></div>
+<section class="section" style="padding-top:0;"><div class="container"><div class="services-grid">
+{% for svc in services %}
+<article class="service-card reveal">
+  <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+  <h3 class="service-title">{{ svc.title }}</h3>
+  <p class="service-desc">{{ svc.description }}</p>
+</article>
+{% endfor %}
+</div></div></section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}About | Argon Bhujel{% endblock %}
+{% block canonical %}/about{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="container"><span class="section-tag">Who I Am</span><h1 class="section-title">About Me</h1><p class="section-subtitle">Full-Stack Developer from Urlabari, building practical digital solutions.</p></div></div>
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal"><div class="about-img-frame"><img src="{{ s.about_photo }}" alt="Argon Bhujel" class="about-photo" width="420" height="520" /></div></div>
+      <div class="about-content reveal">
+        {% for para in split_lines(s.about_text) %}
+        <p class="about-text">{{ para }}</p>
+        {% endfor %}
+        <div class="about-info">
+          <div class="info-item"><span class="info-label">Location</span><span class="info-value">{{ s.location }}</span></div>
+          <div class="info-item"><span class="info-label">Email</span><span class="info-value"><a href="mailto:{{ s.email_primary }}">{{ s.email_primary }}</a>{% if s.email_secondary %}<br /><a href="mailto:{{ s.email_secondary }}">{{ s.email_secondary }}</a>{% endif %}</span></div>
+          <div class="info-item"><span class="info-label">Availability</span><span class="info-value available">{{ s.availability }}</span></div>
+        </div>
+        <a href="#" class="btn btn-primary" id="downloadCv">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section gallery" style="background:var(--bg-elevated);">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-tag">Personal</span><h2 class="section-title">Beyond The Code</h2><p class="section-subtitle">A few moments from my journey, work and life beyond the screen.</p></div>
+    <div class="gallery-grid reveal">
+      {% if s.gallery_1 %}<figure class="gallery-item"><img src="{{ s.gallery_1 }}" alt="Argon Bhujel" loading="lazy" /><figcaption>Portrait</figcaption></figure>{% endif %}
+      {% if s.gallery_2 %}<figure class="gallery-item"><img src="{{ s.gallery_2 }}" alt="Argon Bhujel" loading="lazy" /><figcaption>Portrait</figcaption></figure>{% endif %}
+      {% if s.gallery_3 %}<figure class="gallery-item"><img src="{{ s.gallery_3 }}" alt="Argon Bhujel" loading="lazy" /><figcaption>Moments</figcaption></figure>{% endif %}
+      {% if s.gallery_4 %}<figure class="gallery-item"><img src="{{ s.gallery_4 }}" alt="Argon Bhujel" loading="lazy" /><figcaption>Journey</figcaption></figure>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block modals %}
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button><button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button><button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button><img src="" alt="" id="lightboxImg" /></div>
+{% endblock %}

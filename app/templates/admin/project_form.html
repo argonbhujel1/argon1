@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if project else 'New' }} Project{% endblock %}
+{% block content %}
+<h1 style="margin-top:0;">{{ 'Edit' if project else 'New' }} Project</h1>
+<form method="post" enctype="multipart/form-data" class="admin-form admin-card">
+  <label>Title</label><input name="title" value="{{ project.title if project else '' }}" required />
+  <label>Category</label><input name="category" value="{{ project.category if project else '' }}" />
+  <label>Description</label><textarea name="description" rows="5">{{ project.description if project else '' }}</textarea>
+  <label>Technologies (comma-separated)</label><input name="technologies" value="{{ project.technologies if project else '' }}" />
+  <label>Features (one per line)</label><textarea name="features" rows="4">{{ project.features if project else '' }}</textarea>
+  <label>Live URL</label><input name="live_url" value="{{ project.live_url if project else '' }}" placeholder="https://..." />
+  <label>GitHub URL</label><input name="github_url" value="{{ project.github_url if project else '' }}" />
+  <label>Image URL (auto from Live URL via screenshot if empty)</label><input name="image_url" value="{{ project.image_url if project else '' }}" />
+  <label>Or upload image</label><input type="file" name="image_file" accept="image/*" />
+  <label>Sort Order</label><input type="number" name="sort_order" value="{{ project.sort_order if project else 0 }}" />
+  <label style="display:flex;align-items:center;gap:.5rem;margin-top:1rem;">
+    <input type="checkbox" name="is_featured" value="1" {% if not project or project.is_featured %}checked{% endif %} style="width:auto;" /> Featured on Home
+  </label>
+  <p style="margin-top:1.5rem;">
+    <button type="submit" class="admin-btn">Save Project</button>
+    <a href="{{ url_for('admin.projects_list') }}" class="admin-btn admin-btn-outline">Cancel</a>
+  </p>
+</form>
+{% endblock %}

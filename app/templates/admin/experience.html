@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block title %}Experience{% endblock %}
+{% block content %}
+<h1 style="margin-top:0;">Experience</h1>
+{% for e in experiences %}
+<form method="post" class="admin-form admin-card">
+  <input type="hidden" name="action" value="update" />
+  <input type="hidden" name="id" value="{{ e.id }}" />
+  <label>Title</label><input name="title" value="{{ e.title }}" />
+  <label>Company</label><input name="company" value="{{ e.company }}" />
+  <label>Company URL</label><input name="company_url" value="{{ e.company_url or '' }}" />
+  <label>Date Range</label><input name="date_range" value="{{ e.date_range }}" />
+  <label>Duties (one per line)</label><textarea name="duties" rows="5">{{ e.duties }}</textarea>
+  <label>Sort</label><input type="number" name="sort_order" value="{{ e.sort_order }}" />
+  <p><button type="submit" class="admin-btn">Update</button>
+  <button type="submit" name="action" value="delete" class="admin-btn admin-btn-danger" onclick="return confirm('Delete?');">Delete</button></p>
+</form>
+{% endfor %}
+<form method="post" class="admin-form admin-card">
+  <input type="hidden" name="action" value="add" />
+  <h2>Add Experience</h2>
+  <label>Title</label><input name="title" required />
+  <label>Company</label><input name="company" />
+  <label>Company URL</label><input name="company_url" />
+  <label>Date Range</label><input name="date_range" />
+  <label>Duties</label><textarea name="duties"></textarea>
+  <label>Sort</label><input type="number" name="sort_order" value="0" />
+  <p><button type="submit" class="admin-btn">Add</button></p>
+</form>
+{% endblock %}

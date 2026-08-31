@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Skills | Argon Bhujel{% endblock %}
+{% block canonical %}/skills{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="container"><span class="section-tag">Expertise</span><h1 class="section-title">Skills & Technologies</h1></div></div>
+<section class="section" style="padding-top:0;"><div class="container"><div class="skills-categories">
+  <div class="skill-category reveal"><h3 class="skill-cat-title"><span class="skill-icon">◇</span> Frontend</h3><div class="skill-tags">{% for t in split_csv(s.skills_frontend) %}<span class="skill-tag">{{ t }}</span>{% endfor %}</div></div>
+  <div class="skill-category reveal"><h3 class="skill-cat-title"><span class="skill-icon">◇</span> Backend</h3><div class="skill-tags">{% for t in split_csv(s.skills_backend) %}<span class="skill-tag">{{ t }}</span>{% endfor %}</div></div>
+  <div class="skill-category reveal"><h3 class="skill-cat-title"><span class="skill-icon">◇</span> Database</h3><div class="skill-tags">{% for t in split_csv(s.skills_database) %}<span class="skill-tag">{{ t }}</span>{% endfor %}</div></div>
+  <div class="skill-category reveal"><h3 class="skill-cat-title"><span class="skill-icon">◇</span> Networking & System</h3><div class="skill-tags">{% for t in split_csv(s.skills_network) %}<span class="skill-tag">{{ t }}</span>{% endfor %}</div></div>
+  <div class="skill-category reveal"><h3 class="skill-cat-title"><span class="skill-icon">◇</span> Tools & Platforms</h3><div class="skill-tags">{% for t in split_csv(s.skills_tools) %}<span class="skill-tag">{{ t }}</span>{% endfor %}</div></div>
+</div></div></section>
+{% endblock %}

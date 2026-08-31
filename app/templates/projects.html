@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Projects | Argon Bhujel{% endblock %}
+{% block canonical %}/projects{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="container"><span class="section-tag">Work</span><h1 class="section-title">Featured Projects</h1><p class="section-subtitle">Selected work in web applications, hotel & restaurant systems and business websites.</p></div></div>
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="projects-grid">
+      {% for p in projects %}
+      <article class="project-card reveal">
+        <div class="project-visual {% if p.image_url %}has-image{% endif %} project-visual-{{ (loop.index % 5) + 1 }}">
+          <div class="project-overlay"><span class="project-category">{{ p.category }}</span></div>
+          {% if p.image_url %}
+          <img src="{{ p.image_url }}" alt="{{ p.title }} screenshot" class="project-shot" loading="lazy" />
+          {% else %}
+          <div class="project-placeholder"><span class="project-initial">{{ p.title[:3] }}</span><span class="project-name">{{ p.title }}</span></div>
+          {% endif %}
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">{{ p.title }}</h3>
+          <p class="project-desc">{{ p.description }}</p>
+          {% if p.technologies %}<div class="project-tech">{% for t in split_csv(p.technologies) %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+          {% if p.features %}<ul class="project-features">{% for f in split_lines(p.features) %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+          <div class="project-links">
+            {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Live Demo</a>{% endif %}
+            {% if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="github-card reveal" style="margin-top:3rem;">
+      <div class="github-content">
+        <span class="section-tag">Open Source</span>
+        <h2 class="section-title">Code. Build. Share.</h2>
+        <p class="github-bio">Full-Stack Developer building modern web applications with Python, Flask, JavaScript and modern web technologies.</p>
+        {% if s.github %}<a href="{{ s.github }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit GitHub</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
