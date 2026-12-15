@@ -231,13 +231,13 @@ function showPanel(id){
   let title="",kicker="EXPLORE",body="";
   if(id==="welcome"){
     title="Welcome to my world";kicker="01 / THE INTRODUCTION";
-    body=`<p>I'm <strong>${esc(profile.name||"Argon Bhujel")}</strong> — ${esc(profile.roles||"Full-Stack Developer")}.</p><p>${esc(profile.intro||"Building digital products that actually work.")}</p><p>Explore the campus to discover the work, tools and ideas behind my digital journey.</p><a class="info-cta" href="/about">More about me ↗</a>`;
+    body=`<p>I'm <strong>${esc(profile.name||"Argon Bhujel")}</strong> — ${esc(profile.roles||"Full-Stack Developer")}.</p><p>${esc(profile.intro||"Building digital products that actually work.")}</p><p>Explore the campus to discover the work, tools and ideas behind my digital journey.</p>`;
   }else if(id==="office"){
     title="A place to build";kicker="02 / MY WORKSPACE";
     body=`<p>This is my digital workspace — where ideas turn into interfaces, systems and useful products.</p><p>${esc(profile.about||"I enjoy building thoughtful web experiences and practical software for real-world problems.").replace(/\n/g,"</p><p>")}</p><p><strong>Based in:</strong> ${esc(profile.location||"Nepal")}<br><strong>Status:</strong> ${esc(profile.availability||"Open to opportunities")}</p><a class="info-cta" href="/about">Full profile ↗</a>`;
   }else if(id==="projects"){
     title="Selected projects";kicker="03 / THINGS I'VE BUILT";
-    body=projects.length?`<div class="info-grid">${projects.map(p=>`<article class="info-project"><h3>${esc(p.title)}</h3><p>${esc(p.description||"A digital product built with care.")}</p><div class="project-meta">${esc(p.category||"DEVELOPMENT")} · ${esc(p.technologies||"")}</div><div class="project-actions">${p.live_url?`<a href="${esc(p.live_url)}" target="_blank" rel="noopener">Live ↗</a>`:""}${p.github_url?`<a href="${esc(p.github_url)}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`).join("")}</div><a class="info-cta" href="/projects">All projects ↗</a>`:`<p>Project information is being prepared.</p><a class="info-cta" href="/projects">View projects ↗</a>`;
+    body=projects.length?`<div class="info-grid">${projects.map(p=>`<article class="info-project"><h3>${esc(p.title)}</h3><p>${esc(p.description||"A digital product built with care.")}</p><div class="project-meta">${esc(p.category||"DEVELOPMENT")} · ${esc(p.technologies||"")}</div><div class="project-actions">${p.live_url?`<a href="${esc(p.live_url)}" target="_blank" rel="noopener">Live ↗</a>`:""}${p.github_url?`<a href="${esc(p.github_url)}" target="_blank" rel="noopener">Code ↗</a>`:""}</div></article>`).join("")}</div>`:`<p>Project information is being prepared.</p><a class="info-cta" href="/projects">View projects ↗</a>`;
   }else if(id==="lab"){
     title="Technology lab";kicker="04 / TOOLS & SERVICES";
     const skills=["Python","Flask","JavaScript","Three.js","PostgreSQL","React","HTML & CSS","UI/UX"];
@@ -265,6 +265,7 @@ document.querySelector("#enter-world").addEventListener("click",()=>{
   showPanel("welcome");
 });
 document.querySelector("#world-menu").addEventListener("click",()=>document.querySelector("#controls-card").classList.toggle("open"));
+document.querySelector("#sound-toggle").addEventListener("click",()=>{yaw=0;pitch=.22;player.position.set(0,0,6);});
 document.querySelector("#help-toggle").addEventListener("click",()=>document.querySelector("#controls-card").classList.toggle("open"));
 document.querySelector("#close-help").addEventListener("click",()=>document.querySelector("#controls-card").classList.remove("open"));
 document.querySelectorAll(".rail-item").forEach(btn=>btn.addEventListener("click",()=>{
