@@ -11,7 +11,8 @@
   <label>Live URL</label><input name="live_url" value="{{ project.live_url if project else '' }}" placeholder="https://..." />
   <label>GitHub URL</label><input name="github_url" value="{{ project.github_url if project else '' }}" />
   <label>Image URL (auto from Live URL via screenshot if empty)</label><input name="image_url" value="{{ project.image_url if project else '' }}" />
-  <label>Or upload image</label><input type="file" name="image_file" accept="image/*" />
+  <label>Upload project cover (JPG, PNG, WEBP or GIF · max 2 MB)</label><input type="file" name="image_file" accept="image/jpeg,image/png,image/webp,image/gif" />
+  {% if project and project.image_url %}<img src="{{ project.image_url }}" alt="Current project cover" style="display:block;width:min(100%,360px);max-height:180px;object-fit:cover;border-radius:8px;margin-top:.75rem;">{% endif %}
   <label>Sort Order</label><input type="number" name="sort_order" value="{{ project.sort_order if project else 0 }}" />
   <label style="display:flex;align-items:center;gap:.5rem;margin-top:1rem;">
     <input type="checkbox" name="is_featured" value="1" {% if not project or project.is_featured %}checked{% endif %} style="width:auto;" /> Featured on Home
