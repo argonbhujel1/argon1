@@ -23,7 +23,25 @@ from app.models import (
 )
 from datetime import datetime
 import os
+import base64
 from werkzeug.utils import secure_filename
+
+ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
+MAX_IMAGE_BYTES = 2 * 1024 * 1024
+
+
+def image_data_url(file):
+    if not file or not file.filename:
+        return None
+    mime = (file.mimetype or "").lower()
+    if mime not in ALLOWED_IMAGE_TYPES:
+        raise ValueError("Use JPG, PNG, WEBP or GIF images only.")
+    data = file.read(MAX_IMAGE_BYTES + 1)
+    if not data:
+        return None
+    if len(data) > MAX_IMAGE_BYTES:
+        raise ValueError("Each image must be 2 MB or smaller.")
+    return f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
 
 admin_bp = Blueprint("admin", __name__, template_folder="templates")
 
@@ -70,11 +88,23 @@ def dashboard():
 @login_required
 def settings():
     if request.method == "POST":
-        for key in request.form:
-            if key.startswith("_"):
-                continue
-            set_setting(key, request.form.get(key, ""))
-        flash("Settings saved.", "success")
+        try:
+            image_keys = {"hero_photo", "about_photo", "gallery_1", "gallery_2", "gallery_3", "gallery_4"}
+            for key in request.form:
+                if key.startswith("_") or key in image_keys:
+                    continue
+                set_setting(key, request.form.get(key, ""))
+            for key in image_keys:
+                if request.form.get(f"clear_{key}"):
+                    set_setting(key, "")
+                uploaded = image_data_url(request.files.get(key))
+                if uploaded:
+                    set_setting(key, uploaded)
+                elif request.form.get(f"{key}_url") is not None:
+                    set_setting(key, request.form.get(f"{key}_url", "").strip())
+            flash("Site settings and images saved.", "success")
+        except ValueError as exc:
+            flash(str(exc), "error")
         return redirect(url_for("admin.settings"))
     return render_template("admin/settings.html", settings=get_all_settings())
 
@@ -120,12 +150,13 @@ def _save_project(pid):
     if not image_url and live_url:
         image_url = f"https://image.thum.io/get/width/1200/crop/800/{live_url}"
 
-    file = request.files.get("image_file")
-    if file and file.filename:
-        fname = secure_filename(file.filename)
-        path = os.path.join(current_app.config["UPLOAD_FOLDER"], fname)
-        file.save(path)
-        image_url = url_for("static", filename=f"uploads/{fname}")
+    try:
+        uploaded = image_data_url(request.files.get("image_file"))
+        if uploaded:
+            image_url = uploaded
+    except ValueError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("admin.project_edit", pid=pid)) if pid else redirect(url_for("admin.project_new"))
 
     if pid:
         execute(
