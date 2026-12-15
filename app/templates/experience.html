@@ -4,7 +4,33 @@
 {% block content %}
 <div class="page-hero"><div class="container"><span class="section-tag">Career</span><h1 class="section-title">Experience</h1></div></div>
 <section class="section" style="padding-top:0;"><div class="container"><div class="timeline">
+<article class="timeline-item reveal">
+  <div class="timeline-marker"></div>
+  <div class="timeline-content">
+    <div class="timeline-header"><h3 class="timeline-title">Founder & Head Developer</h3><span class="timeline-date">2026 — Present</span></div>
+    <p class="timeline-company"><a href="https://uucc.org.np/" target="_blank" rel="noopener noreferrer">U.U.C.C. — United Utility And Computing Company</a></p>
+    <ul class="timeline-duties">
+      <li>Founded and lead a technology company delivering websites, software and digital solutions.</li>
+      <li>Lead product direction, architecture, full-stack development and technical delivery.</li>
+      <li>Work with clients across education, hospitality, travel, sports and local businesses.</li>
+      <li>Coordinate design, frontend development, project delivery and ongoing support.</li>
+    </ul>
+  </div>
+</article>
+<article class="timeline-item reveal">
+  <div class="timeline-marker"></div>
+  <div class="timeline-content">
+    <div class="timeline-header"><h3 class="timeline-title">Support Associate</h3><span class="timeline-date">Apr 2022 — Present</span></div>
+    <p class="timeline-company">iZone Internet Pvt. Ltd.</p>
+    <ul class="timeline-duties">
+      <li>Provide customer care and technical support for internet services.</li>
+      <li>Troubleshoot connectivity, router and network issues.</li>
+      <li>Assist with network monitoring, service updates, documentation and escalations.</li>
+    </ul>
+  </div>
+</article>
 {% for e in experiences %}
+{% if "izone" not in (e.company or "")|lower and "uucc" not in (e.company or "")|lower and "customer care" not in (e.title or "")|lower and "founder" not in (e.title or "")|lower %}
 <article class="timeline-item reveal">
   <div class="timeline-marker"></div>
   <div class="timeline-content">
@@ -13,6 +39,7 @@
     <ul class="timeline-duties">{% for d in split_lines(e.duties) %}<li>{{ d }}</li>{% endfor %}</ul>
   </div>
 </article>
+{% endif %}
 {% endfor %}
 </div></div></section>
 {% endblock %}
