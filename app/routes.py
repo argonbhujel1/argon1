@@ -22,6 +22,7 @@ def active_site_projects():
         "description": "Company website and digital solutions platform for software, web development and business technology.",
         "technologies": "Flask,Python,JavaScript,PostgreSQL",
         "live_url": "https://uucc.org.np/",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://uucc.org.np/",
         "github_url": ""
     },
     {
@@ -30,6 +31,7 @@ def active_site_projects():
         "description": "Live hotel website showcasing rooms, facilities, restaurant, events and guest enquiries.",
         "technologies": "Flask,Python,HTML,CSS,JavaScript",
         "live_url": "https://www.hotelgrand.com.np/",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.hotelgrand.com.np/",
         "github_url": "https://github.com/argonbhujel1/hotelgrand"
     },
     {
@@ -38,6 +40,7 @@ def active_site_projects():
         "description": "Live school website with admissions, academic information, notices, facilities and contact information.",
         "technologies": "Web Development,HTML,CSS,JavaScript",
         "live_url": "https://www.newvisionacademy.com.np/",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.newvisionacademy.com.np/",
         "github_url": "https://github.com/argonbhujel1/newvisionacademy"
     },
     {
@@ -46,6 +49,7 @@ def active_site_projects():
         "description": "Official digital platform for Kathmandu Rayzers, a Nepal football club, developed with UUCC as Technology Partner.",
         "technologies": "Web Development,JavaScript,HTML,CSS",
         "live_url": "https://kathmandurayzers.uucc.org.np/",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://kathmandurayzers.uucc.org.np/",
         "github_url": "https://github.com/argonbhujel1/kathmandurayzers"
     },
     {
@@ -54,7 +58,17 @@ def active_site_projects():
         "description": "Business website and online presence for SR Travels & Tours.",
         "technologies": "Web Development,HTML,CSS,JavaScript",
         "live_url": "https://srtravels.argan.com.np/",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://srtravels.argan.com.np/",
         "github_url": ""
+    },
+    {
+        "title": "Dharan Bulls FC",
+        "category": "Football Club Website",
+        "description": "Official club website concept and digital platform for Dharan Bulls FC, built by UUCC.",
+        "technologies": "Flask,Python,JavaScript,PostgreSQL",
+        "live_url": "https://dharan-bulls-fc.onrender.com/",
+        "github_url": "https://github.com/argonbhujel1/DHARANBULLSFOOTBALLCLUB",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://dharan-bulls-fc.onrender.com/"
     },
     {
         "title": "Urlabari Interior",
@@ -62,6 +76,7 @@ def active_site_projects():
         "description": "Live business website and digital presence for Urlabari Interior.",
         "technologies": "Web Development",
         "live_url": "https://www.urlabariinterior.com.np/",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.urlabariinterior.com.np/",
         "github_url": ""
     }
 ]
