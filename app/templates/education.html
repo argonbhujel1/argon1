@@ -2,23 +2,36 @@
 {% block title %}Education | Argon Bhujel{% endblock %}
 {% block canonical %}/education{% endblock %}
 {% block content %}
-<div class="page-hero"><div class="container"><span class="section-tag">Learning</span><h1 class="section-title">Education</h1></div></div>
-<section class="section" style="padding-top:0;"><div class="container">
-<div class="education-card reveal">
-  <div class="edu-main">
-    <h3 class="edu-degree">Bachelor of Science in Information Technology (BSIT)</h3>
-    <p class="edu-school">Bachelor's Degree</p>
-    <span class="edu-year">Completed</span>
-  </div>
-  <div class="edu-main">
-    <h3 class="edu-degree">Bachelor of Science (BSc)</h3>
-    <p class="edu-school">Bachelor's Degree</p>
-    <span class="edu-year">Completed</span>
-  </div>
-  <div class="edu-training">
-    <h4>Additional Training</h4>
-    <ul>{% for t in split_lines(s.education_training) %}<li>{{ t }}</li>{% endfor %}</ul>
+<div class="page-hero">
+  <div class="container">
+    <span class="section-tag">Foundations &amp; Continuous Learning</span>
+    <h1 class="section-title">Always <em>learning.</em></h1>
   </div>
 </div>
-</div></section>
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="education-card reveal">
+      <div class="edu-main">
+        <span class="edu-year">2079 — 2081</span>
+        <h3 class="edu-degree">+2 in Computer Engineering</h3>
+        <p class="edu-school">Shree Mahendra Secondary School</p>
+      </div>
+      <div class="edu-main">
+        <span class="edu-year">2079 — Present</span>
+        <h3 class="edu-degree">Bachelor of Science in Information Technology (BSIT)</h3>
+        <p class="edu-school">Ongoing</p>
+      </div>
+      <div class="edu-training">
+        <h4>Skills &amp; Practical Learning</h4>
+        <ul>
+          <li>Flask / Python Web Development</li>
+          <li>Web Development</li>
+          <li>UI/UX Design</li>
+          <li>Networking &amp; IT Support</li>
+        </ul>
+        <p>I continue to expand my skills through hands-on projects, documentation and practical problem-solving.</p>
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}
