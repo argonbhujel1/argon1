@@ -22,17 +22,8 @@ def active_site_projects():
         "description": "Company website and digital solutions platform for software, web development and business technology.",
         "technologies": "Flask,Python,JavaScript,PostgreSQL",
         "live_url": "https://uucc.org.np/",
-        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://uucc.org.np/",
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/wait/5/https://uucc.org.np/",
         "github_url": ""
-    },
-    {
-        "title": "Hotel Grand Garden",
-        "category": "Hotel Website",
-        "description": "Live hotel website showcasing rooms, facilities, restaurant, events and guest enquiries.",
-        "technologies": "Flask,Python,HTML,CSS,JavaScript",
-        "live_url": "https://www.hotelgrand.com.np/",
-        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.hotelgrand.com.np/",
-        "github_url": "https://github.com/argonbhujel1/hotelgrand"
     },
     {
         "title": "New Vision Academy",
@@ -66,19 +57,10 @@ def active_site_projects():
         "category": "Football Club Website",
         "description": "Official club website concept and digital platform for Dharan Bulls FC, built by UUCC.",
         "technologies": "Flask,Python,JavaScript,PostgreSQL",
-        "live_url": "https://dharan-bulls-fc.onrender.com/",
+        "live_url": "https://dharanbullsfootballclub.onrender.com/",
         "github_url": "https://github.com/argonbhujel1/DHARANBULLSFOOTBALLCLUB",
-        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://dharan-bulls-fc.onrender.com/"
+        "image_url": "https://image.thum.io/get/width/1200/crop/800/wait/5/https://dharanbullsfootballclub.onrender.com/"
     },
-    {
-        "title": "Urlabari Interior",
-        "category": "Business Website",
-        "description": "Live business website and digital presence for Urlabari Interior.",
-        "technologies": "Web Development",
-        "live_url": "https://www.urlabariinterior.com.np/",
-        "image_url": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://www.urlabariinterior.com.np/",
-        "github_url": ""
-    }
 ]
 
 
