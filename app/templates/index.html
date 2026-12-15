@@ -106,7 +106,16 @@
 </section>
 
 <section class="section education-section" id="education">
- <div class="container education-layout"><div><span class="mono-label">FOUNDATIONS & CONTINUOUS LEARNING</span><h2>Always<br><em>learning.</em></h2></div><div class="education-detail"><span class="education-year">{{ s.education_year or "2081" }}</span><h3>{{ s.education_degree or "Secondary Education" }}</h3><p>{{ s.education_school or "Mahendra Secondary School" }}</p><div class="education-topics">{% for t in split_lines(s.education_training) %}<span>{{ t }}</span>{% endfor %}</div><p class="education-note">I continue to expand my skills through hands-on projects, documentation and practical problem-solving.</p></div></div>
+ <div class="container education-layout">
+  <div><span class="mono-label">EDUCATION</span><h2>Learning<br><em>in progress.</em></h2><a class="text-link" href="{{ url_for('main.education') }}">View education details ↗</a></div>
+  <div class="education-detail">
+   <span class="education-year">2079 — PRESENT</span>
+   <h3>Bachelor of Science in Information Technology (BSIT)</h3>
+   <p><strong>Ongoing</strong></p>
+   <div class="education-topics"><span>+2 in Computer Engineering — Completed 2079</span><span>Shree Mahendra Secondary School</span></div>
+   <p class="education-note">Currently pursuing BSIT while building practical experience through software projects, web development and continuous learning.</p>
+  </div>
+ </div>
 </section>
 
 <section class="contact-band" id="contact"><div class="container contact-band-inner"><div><span class="mono-label">HAVE A PROJECT OR OPPORTUNITY?</span><h2>Let's make something<br><em>meaningful.</em></h2></div><div><p>Have an idea, a challenge or a role where I can contribute? I'd like to hear about it.</p><a class="btn btn-primary" href="{{ url_for('main.contact') }}">Get in touch <span>↗</span></a><div class="contact-email"><a href="mailto:hello@uucc.org.np">hello@uucc.org.np</a><br><a href="mailto:argon@uucc.org.np">argon@uucc.org.np</a></div></div></div></section>
