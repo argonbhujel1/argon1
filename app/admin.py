@@ -97,11 +97,14 @@ def settings():
             for key in image_keys:
                 if request.form.get(f"clear_{key}"):
                     set_setting(key, "")
+                    continue
                 uploaded = image_data_url(request.files.get(key))
                 if uploaded:
                     set_setting(key, uploaded)
-                elif request.form.get(f"{key}_url") is not None:
-                    set_setting(key, request.form.get(f"{key}_url", "").strip())
+                else:
+                    image_url = request.form.get(f"{key}_url", "").strip()
+                    if image_url:
+                        set_setting(key, image_url)
             flash("Site settings and images saved.", "success")
         except ValueError as exc:
             flash(str(exc), "error")
