@@ -41,6 +41,22 @@ def active_site_projects():
         "github_url": "https://github.com/argonbhujel1/newvisionacademy"
     },
     {
+        "title": "Kathmandu Rayzers",
+        "category": "Football Club Website",
+        "description": "Official digital platform for Kathmandu Rayzers, a Nepal football club, developed with UUCC as Technology Partner.",
+        "technologies": "Web Development,JavaScript,HTML,CSS",
+        "live_url": "https://kathmandurayzers.uucc.org.np/",
+        "github_url": "https://github.com/argonbhujel1/kathmandurayzers"
+    },
+    {
+        "title": "SR Travels",
+        "category": "Travel Website",
+        "description": "Business website and online presence for SR Travels & Tours.",
+        "technologies": "Web Development,HTML,CSS,JavaScript",
+        "live_url": "https://srtravels.argan.com.np/",
+        "github_url": ""
+    },
+    {
         "title": "Urlabari Interior",
         "category": "Business Website",
         "description": "Live business website and digital presence for Urlabari Interior.",
