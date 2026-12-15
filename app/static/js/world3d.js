@@ -114,7 +114,73 @@ function building(x,z,w,d,h,title,accent="#a8d2b0"){
 const office=building(0,-17,12,8,6,"ARGON / STUDIO","#b6d0bd");
 const gallery=building(-17,0,8,10,4.8,"PROJECT GALLERY","#d0c6a7");
 const lab=building(17,0,8,10,4.8,"TECH LAB","#a8c8c8");
+
 const contact=building(0,17,10,8,4.4,"CONNECT","#c5d6a9");
+
+// Architectural detailing: layered glazing, vertical fins, canopies, steps and roof plant.
+function detailBuilding(b, tone="#b8d2c2") {
+  const front=b.z>0?1:-1, face=b.z+front*(b.d/2+.09);
+  const trim=mat("#263b31",.48,.18), frame=mat("#dfe8df",.42,.12);
+  const glass=new THREE.MeshPhysicalMaterial({color:tone,roughness:.12,metalness:.32,clearcoat:.9,clearcoatRoughness:.12,transparent:true,opacity:.82});
+  // Tall mullions and floor bands make the facade read as a real building.
+  for(let x=-b.w*.39;x<=b.w*.4;x+=1.25){
+    box(.075,b.h-.65,.13,trim,b.x+x,b.h/2+.05,face+.06,{castShadow:false});
+  }
+  for(let y=1.05;y<b.h-.2;y+=1.25){
+    box(b.w*.82,.085,.16,frame,b.x,y,face+.11,{castShadow:false});
+  }
+  // Deep entrance canopy with recessed soffit and a broad approach stair.
+  box(b.w*.42,.18,1.45,trim,b.x,2.35,face+.72);
+  box(b.w*.38,.055,1.28,mat("#c9d9c9",.32,.15),b.x,2.245,face+.72,{castShadow:false});
+  for(let i=0;i<4;i++) box(b.w*.3-i*.22,.13,.48,mat("#aeb9ad"),b.x,1.04-i*.13,face+1.18+i*.48);
+  // Corner fins and side windows.
+  for(const side of [-1,1]){
+    for(let y=1.05;y<b.h-.2;y+=1.25){
+      box(.07,.72,b.d*.68,glass,b.x+side*(b.w/2+.035),y,b.z,{castShadow:false});
+    }
+    box(.16,b.h+.12,.16,trim,b.x+side*(b.w/2+.08),b.h/2,b.z);
+  }
+  // Roof parapet, service core, skylight and rooftop mechanical units.
+  box(b.w+.22,.38,.22,trim,b.x,b.h+.22,b.z-b.d/2);
+  box(.22,.38,b.d+.22,trim,b.x-b.w/2,b.h+.22,b.z);
+  box(1.8,.7,1.25,mat("#aebbb0"),b.x+b.w*.27,b.h+.38,b.z-b.d*.2);
+  box(2.5,.08,1.8,glass,b.x-b.w*.2,b.h+.22,b.z);
+  for(let i=0;i<3;i++){
+    box(.42,.55,.42,mat("#7e8c82"),b.x-b.w*.28+i*.55,b.h+.34,b.z+b.d*.18);
+  }
+  // Warm architectural sconces.
+  for(const x of [-b.w*.34,b.w*.34]){
+    const lamp= new THREE.PointLight("#f5d9a8",.42,5);
+    lamp.position.set(b.x+x,2.3,face+.28);scene.add(lamp);
+    const fixture= new THREE.Mesh(new THREE.BoxGeometry(.12,.32,.1),mat("#f3d8a2",.3,.2));
+    fixture.position.copy(lamp.position);scene.add(fixture);
+  }
+}
+detailBuilding(office,"#a8c5bb");
+detailBuilding(gallery,"#c9c6b0");
+detailBuilding(lab,"#a8cbd0");
+detailBuilding(contact,"#c6d5b6");
+
+// A distant mountain-and-city horizon gives the island a sense of place and scale.
+const horizonMat=mat("#91a79b");
+for(let i=0;i<26;i++){
+  const a=i/26*Math.PI*2, r=61+(i%4)*2.5;
+  const h=8+(i%7)*2.2, w=7+(i%3)*3;
+  const peak=new THREE.Mesh(new THREE.ConeGeometry(w,h,5),horizonMat);
+  peak.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);peak.rotation.y=a*.3;scene.add(peak);
+}
+const skylineMat=mat("#9aada2");
+for(let i=0;i<34;i++){
+  const a=i/34*Math.PI*2, r=48+(i%5)*1.8, h=2+(i%6)*1.15;
+  const tower=new THREE.Mesh(new THREE.BoxGeometry(1.2+(i%3)*.5,h,1.1),skylineMat);
+  tower.position.set(Math.cos(a)*r,h/2-1.8,Math.sin(a)*r);tower.rotation.y=a;scene.add(tower);
+}
+// Landscape terraces and a reflective outer moat.
+const moat=new THREE.Mesh(new THREE.CylinderGeometry(43,45,.42,96),new THREE.MeshPhysicalMaterial({color:"#8eaaa4",roughness:.22,metalness:.28,clearcoat:1}));
+moat.position.y=-1.55;scene.add(moat);
+const outerRim=new THREE.Mesh(new THREE.TorusGeometry(42.8,.22,10,128),mat("#d7e0d4",.35,.25));
+outerRim.rotation.x=Math.PI/2;outerRim.position.y=-1.25;scene.add(outerRim);
+
 
 // Building side wings, roof details and windows.
 for(const [x,z] of [[-4,-17],[4,-17],[-17,-3],[-17,3],[17,-3],[17,3],[-3,17],[3,17]]){
