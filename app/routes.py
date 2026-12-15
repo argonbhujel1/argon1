@@ -13,6 +13,44 @@ from datetime import datetime
 
 main_bp = Blueprint("main", __name__)
 
+# Public portfolio work: only currently active, live websites are listed here.
+def active_site_projects():
+    return [
+    {
+        "title": "U.U.C.C. — United Utility And Computing Company",
+        "category": "Company Website",
+        "description": "Company website and digital solutions platform for software, web development and business technology.",
+        "technologies": "Flask,Python,JavaScript,PostgreSQL",
+        "live_url": "https://uucc.org.np/",
+        "github_url": ""
+    },
+    {
+        "title": "Hotel Grand Garden",
+        "category": "Hotel Website",
+        "description": "Live hotel website showcasing rooms, facilities, restaurant, events and guest enquiries.",
+        "technologies": "Flask,Python,HTML,CSS,JavaScript",
+        "live_url": "https://www.hotelgrand.com.np/",
+        "github_url": "https://github.com/argonbhujel1/hotelgrand"
+    },
+    {
+        "title": "New Vision Academy",
+        "category": "School Website",
+        "description": "Live school website with admissions, academic information, notices, facilities and contact information.",
+        "technologies": "Web Development,HTML,CSS,JavaScript",
+        "live_url": "https://www.newvisionacademy.com.np/",
+        "github_url": "https://github.com/argonbhujel1/newvisionacademy"
+    },
+    {
+        "title": "Urlabari Interior",
+        "category": "Business Website",
+        "description": "Live business website and digital presence for Urlabari Interior.",
+        "technologies": "Web Development",
+        "live_url": "https://www.urlabariinterior.com.np/",
+        "github_url": ""
+    }
+]
+
+
 
 def ctx():
     s = get_all_settings()
@@ -28,7 +66,7 @@ def ctx():
 def index():
     # Convert database rows to plain dictionaries so Jinja's JSON serializer
     # works with both SQLite (local) and PostgreSQL/Neon (production).
-    projects = [dict(row) for row in get_projects()]
+    projects = active_site_projects()
     services = [dict(row) for row in get_services()]
     experiences = [dict(row) for row in get_experience()]
     return render_template(
@@ -63,7 +101,7 @@ def experience():
 def projects():
     return render_template(
         "projects.html",
-        projects=get_projects(),
+        projects=active_site_projects(),
         **ctx(),
     )
 
