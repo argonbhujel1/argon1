@@ -10,7 +10,7 @@
     {% endwith %}
     <div class="contact-grid">
       <div class="contact-info reveal">
-        <div class="contact-item"><span class="contact-label">Email</span><a href="mailto:{{ s.email_primary }}">{{ s.email_primary }}</a>{% if s.email_secondary %}<a href="mailto:{{ s.email_secondary }}">{{ s.email_secondary }}</a>{% endif %}</div>
+        <div class="contact-item"><span class="contact-label">Email</span><a href="mailto:hello@uucc.org.np">hello@uucc.org.np</a><a href="mailto:argon@uucc.org.np">argon@uucc.org.np</a></div>
         <div class="contact-item"><span class="contact-label">Phone</span>{% if s.phone_1 %}<a href="tel:+977{{ s.phone_1 }}">{{ s.phone_1 }}</a>{% endif %}{% if s.phone_2 %}<a href="tel:+977{{ s.phone_2 }}">{{ s.phone_2 }}</a>{% endif %}</div>
         <div class="contact-item"><span class="contact-label">WhatsApp</span>{% if s.phone_1 %}<a href="https://wa.me/977{{ s.phone_1 }}" target="_blank" rel="noopener noreferrer">{{ s.phone_1 }}</a>{% endif %}</div>
         <div class="contact-item"><span class="contact-label">Location</span><span>{{ s.location }}</span></div>
