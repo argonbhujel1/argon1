@@ -1,62 +1,28 @@
-# Argon Bhujel Portfolio — Neon PostgreSQL + Vercel
+# Argon Bhujel — Immersive 3D Portfolio
 
-Flask multi-page portfolio with **Neon Postgres**, **Admin panel**, and **Vercel-ready** deploy.
+The homepage is a standalone, interactive Three.js world served by the existing Flask application.
 
-## Local run (Windows)
+## Experience
+- Procedurally built hybrid campus with a welcome plaza, developer studio, project gallery, technology lab and contact building.
+- Third-person avatar with WASD / arrow-key movement.
+- Mouse drag camera rotation.
+- Mobile touch joystick and tap-to-interact.
+- Contextual panels populated from the existing portfolio settings, projects and services.
+- Reduced-motion styling and a no-JavaScript fallback note.
 
-1. Extract zip — open folder that contains `run.py` and `app\`.
-2. Double-click `START.bat`  
-   OR:
+## Stack
+- Flask + Jinja2 (existing backend and admin)
+- Three.js ES modules from jsDelivr CDN
+- Vanilla CSS and JavaScript
+- Existing SQLite / Neon PostgreSQL data layer
 
-```powershell
-cd path\to\argon-bhujel-site
-python -m pip install -r requirements.txt
-python run.py
-```
+## Local run
+1. Install Python dependencies: `pip install -r requirements.txt`
+2. Configure `.env` using `.env.example` if needed.
+3. Run `python run.py`
+4. Open the local URL printed by Flask.
 
-3. Open http://127.0.0.1:5000  
-   Admin: http://127.0.0.1:5000/admin/login → `admin` / `admin123`
-
-`.env` file already points to your Neon database. First run creates tables + seed data automatically.
-
-## Vercel deploy
-
-### 1. Push to GitHub
-
-Upload this folder to a GitHub repo.
-
-### 2. Import on Vercel
-
-- New Project → select repo
-- Framework: Other
-- Root: project root
-
-### 3. Environment Variables (Vercel → Settings → Environment Variables)
-
-| Name | Value |
-|------|--------|
-| `DATABASE_URL` | `postgresql://neondb_owner:npg_GEciCroFY17k@ep-floral-lab-ae0vgbgq-pooler.c-2.us-east-2.aws.neon.tech/neondb?sslmode=require` |
-| `SECRET_KEY` | any long random string |
-| `ADMIN_USERNAME` | `admin` |
-| `ADMIN_PASSWORD` | strong password |
-
-### 4. Deploy
-
-Vercel uses `vercel.json` → `wsgi.py`. After deploy, open `/admin/login` and edit content.
-
-## CLI deploy
-
-```bash
-npm i -g vercel
-cd argon-bhujel-site
-vercel
-# set env vars when prompted or in dashboard
-vercel --prod
-```
+The homepage converts database rows to dictionaries before serializing them into the Three.js scene, supporting both SQLite and PostgreSQL.
 
 ## Notes
-
-- Neon **pooler** URL is used (good for serverless).
-- Tables auto-create on first request.
-- Do not commit real passwords to public repos; rotate Neon password if repo is public.
-- Footer: **BAM DEVELOPERS** is clickable (Admin → Settings → bam_link).
+The 3D environment is generated from Three.js geometry so the first version does not depend on large model downloads. Replace or augment scene pieces with optimized GLB assets as custom Blender models are prepared. The existing admin panel and database remain available; the public homepage no longer uses the previous scrolling portfolio layout.

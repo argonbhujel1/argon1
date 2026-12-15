@@ -26,10 +26,14 @@ def ctx():
 
 @main_bp.route("/")
 def index():
+    # Convert database rows to plain dictionaries so Jinja's JSON serializer
+    # works with both SQLite (local) and PostgreSQL/Neon (production).
+    projects = [dict(row) for row in get_projects()]
+    services = [dict(row) for row in get_services()]
     return render_template(
         "index.html",
-        projects=get_projects(featured_only=True)[:3],
-        services=get_services()[:3],
+        projects=projects,
+        services=services,
         **ctx(),
     )
 
@@ -98,7 +102,7 @@ def contact():
 @main_bp.route("/robots.txt")
 def robots():
     return (
-        "User-agent: *\nAllow: /\nSitemap: https://arganbhujel.info.np/sitemap.xml\n",
+        "User-agent: *\nAllow: /\nSitemap: https://argan.com.np/sitemap.xml\n",
         200,
         {"Content-Type": "text/plain"},
     )
