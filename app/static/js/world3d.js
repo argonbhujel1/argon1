@@ -119,7 +119,7 @@ const contact=building(0,17,10,8,4.4,"CONNECT","#c5d6a9");
 
 // Architectural detailing: layered glazing, vertical fins, canopies, steps and roof plant.
 function detailBuilding(b, tone="#b8d2c2") {
-  const front=b.z>0?1:-1, face=b.z+front*(b.d/2+.09);
+  const front=1, face=b.z+front*(b.d/2+.09);
   const trim=mat("#263b31",.48,.18), frame=mat("#dfe8df",.42,.12);
   const glass=new THREE.MeshPhysicalMaterial({color:tone,roughness:.12,metalness:.32,clearcoat:.9,clearcoatRoughness:.12,transparent:true,opacity:.82});
   // Tall mullions and floor bands make the facade read as a real building.
