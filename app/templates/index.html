@@ -87,6 +87,19 @@
  </div>
 </section>
 
+{% if s.gallery_1 or s.gallery_2 or s.gallery_3 or s.gallery_4 %}
+<section class="section" id="visual-journal">
+ <div class="container">
+  <div class="section-heading"><div><span class="mono-label">BEHIND THE WORK</span><h2>A visual <em>journal.</em></h2></div><p>A few moments, details and snapshots from the work in progress.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;">
+   {% for photo in [s.gallery_1,s.gallery_2,s.gallery_3,s.gallery_4] %}
+    {% if photo %}<img src="{{ photo }}" alt="Argon Bhujel visual journal image" loading="lazy" style="width:100%;height:230px;object-fit:cover;">{% endif %}
+   {% endfor %}
+  </div>
+ </div>
+</section>
+{% endif %}
+
 <section class="section capability-section" id="capabilities">
  <div class="container">
   <div class="section-heading"><div><span class="mono-label">WHAT I BRING TO THE TABLE</span><h2>Capabilities &<br><em>toolkit.</em></h2></div><p>A mix of software, design and infrastructure skills — useful from the first sketch to the deployed product.</p></div>
