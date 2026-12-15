@@ -13,7 +13,7 @@
   <aside class="admin-sidebar">
     <h1>ARGON.B Admin</h1>
     <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">Dashboard</a>
-    <a href="{{ url_for('admin.settings') }}" class="{% if request.endpoint == 'admin.settings' %}active{% endif %}">Site Settings</a>
+    <a href="{{ url_for('admin.settings') }}" class="{% if request.endpoint == 'admin.settings' %}active{% endif %}">Site Settings & Images</a>
     <a href="{{ url_for('admin.projects_list') }}" class="{% if request.endpoint and 'project' in request.endpoint %}active{% endif %}">Projects</a>
     <a href="{{ url_for('admin.services_manage') }}" class="{% if request.endpoint == 'admin.services_manage' %}active{% endif %}">Services</a>
     <a href="{{ url_for('admin.experience_manage') }}" class="{% if request.endpoint == 'admin.experience_manage' %}active{% endif %}">Experience</a>
