@@ -30,10 +30,12 @@ def index():
     # works with both SQLite (local) and PostgreSQL/Neon (production).
     projects = [dict(row) for row in get_projects()]
     services = [dict(row) for row in get_services()]
+    experiences = [dict(row) for row in get_experience()]
     return render_template(
         "index.html",
         projects=projects,
         services=services,
+        experiences=experiences,
         **ctx(),
     )
 
