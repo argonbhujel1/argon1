@@ -24,11 +24,12 @@
     <div class="container nav-container">
       <a href="{{ url_for('main.index') }}" class="logo">ARGON<span>®</span></a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="{{ url_for('main.index') }}#work" class="nav-link">Work</a>
-        <a href="{{ url_for('main.index') }}#experience" class="nav-link">Experience</a>
-        <a href="{{ url_for('main.index') }}#about" class="nav-link">About</a>
-        <a href="{{ url_for('main.index') }}#capabilities" class="nav-link">Capabilities</a>
-        <a href="{{ url_for('main.index') }}#contact" class="nav-link">Contact</a>
+        <a href="{{ url_for('main.index') }}" class="nav-link">Home</a>
+        <a href="{{ url_for('main.projects') }}" class="nav-link">Works</a>
+        <a href="{{ url_for('main.experience') }}" class="nav-link">Experience</a>
+        <a href="{{ url_for('main.about') }}" class="nav-link">About</a>
+        <a href="{{ url_for('main.skills') }}" class="nav-link">Skills</a>
+        <a href="{{ url_for('main.contact') }}" class="nav-link">Contact</a>
       </nav>
       <a href="{{ url_for('main.contact') }}" class="btn btn-primary nav-cta">Start a project <span>↗</span></a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
