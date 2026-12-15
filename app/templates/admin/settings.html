@@ -2,14 +2,22 @@
 {% block title %}Settings{% endblock %}
 {% block content %}
 <h1 style="margin-top:0;">Site Settings</h1>
-<form method="post" class="admin-form admin-card">
+<form method="post" enctype="multipart/form-data" class="admin-form admin-card">
   <h2>Hero & About</h2>
   <label>Hero Name</label><input name="hero_name" value="{{ settings.hero_name or '' }}" />
   <label>Hero Roles</label><input name="hero_roles" value="{{ settings.hero_roles or '' }}" />
   <label>Hero Intro</label><textarea name="hero_intro">{{ settings.hero_intro or '' }}</textarea>
   <label>Hero Tech Line</label><input name="hero_tech" value="{{ settings.hero_tech or '' }}" />
-  <label>Hero Photo URL</label><input name="hero_photo" value="{{ settings.hero_photo or '' }}" />
-  <label>About Photo URL</label><input name="about_photo" value="{{ settings.about_photo or '' }}" />
+  <h3>Visual assets</h3>
+  {% for key, label in [("hero_photo","Hero portrait"),("about_photo","About section photo"),("gallery_1","Gallery image 1"),("gallery_2","Gallery image 2"),("gallery_3","Gallery image 3"),("gallery_4","Gallery image 4")] %}
+  <div class="admin-card" style="padding:1rem;margin:.8rem 0;">
+    <label>{{ label }}</label>
+    {% if settings[key] %}<img src="{{ settings[key] }}" alt="{{ label }}" style="display:block;width:min(100%,260px);max-height:150px;object-fit:cover;border-radius:8px;margin:.5rem 0;">{% endif %}
+    <input type="file" name="{{ key }}" accept="image/jpeg,image/png,image/webp,image/gif">
+    <label>Or use image URL</label><input name="{{ key }}_url" value="{{ settings[key] if settings[key] and not settings[key].startswith('data:') else '' }}" placeholder="https://...">
+    <label style="display:flex;align-items:center;gap:.5rem;"><input type="checkbox" name="clear_{{ key }}" value="1" style="width:auto;"> Remove current image</label>
+  </div>
+  {% endfor %}
   <label>About Text (one paragraph per line)</label><textarea name="about_text" rows="8">{{ settings.about_text or '' }}</textarea>
   <label>Location</label><input name="location" value="{{ settings.location or '' }}" />
   <label>Availability</label><input name="availability" value="{{ settings.availability or '' }}" />
@@ -25,11 +33,7 @@
   <label>Instagram</label><input name="instagram" value="{{ settings.instagram or '' }}" />
   <label>YouTube</label><input name="youtube" value="{{ settings.youtube or '' }}" />
   <label>BAM DEVELOPERS Link (footer click)</label><input name="bam_link" value="{{ settings.bam_link or '' }}" />
-  <h2 style="margin-top:1.5rem;">Gallery (photo URLs only — no coming soon)</h2>
-  <label>Gallery 1</label><input name="gallery_1" value="{{ settings.gallery_1 or '' }}" />
-  <label>Gallery 2</label><input name="gallery_2" value="{{ settings.gallery_2 or '' }}" />
-  <label>Gallery 3</label><input name="gallery_3" value="{{ settings.gallery_3 or '' }}" />
-  <label>Gallery 4</label><input name="gallery_4" value="{{ settings.gallery_4 or '' }}" />
+
   <h2 style="margin-top:1.5rem;">Skills (comma-separated)</h2>
   <label>Frontend</label><textarea name="skills_frontend">{{ settings.skills_frontend or '' }}</textarea>
   <label>Backend</label><textarea name="skills_backend">{{ settings.skills_backend or '' }}</textarea>

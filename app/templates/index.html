@@ -78,6 +78,7 @@
  <div class="container about-layout">
   <div class="about-heading"><span class="mono-label">A PERSON BEHIND THE PIXELS</span><h2>Not just code.<br><em>Curiosity.</em></h2></div>
   <div class="about-copy">
+   {% if s.about_photo %}<img src="{{ s.about_photo }}" alt="Argon Bhujel workspace and profile" loading="lazy" style="width:100%;max-height:280px;object-fit:cover;border-radius:2px;margin:0 0 1.5rem;">{% endif %}
    {% for para in split_lines(s.about_text) %}<p>{{ para }}</p>{% endfor %}
    <p>My work sits between software development, user experience and real-world technical operations. I enjoy learning by building, testing ideas and making complicated things easier to use.</p>
    <div class="about-facts"><div><span>BASED IN</span><b>{{ s.location or "Urlabari, Nepal" }}</b></div><div><span>FOCUS</span><b>Web · Software · Systems</b></div><div><span>WORK STYLE</span><b>Practical, curious, hands-on</b></div></div>
