@@ -10,6 +10,12 @@ from app.models import (
     commit,
 )
 from datetime import datetime
+import os
+import json
+import logging
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
+from html import escape
 
 main_bp = Blueprint("main", __name__)
 
@@ -146,6 +152,52 @@ def contact():
                 (name, email, subject, message, datetime.utcnow().isoformat()),
             )
             commit()
+
+            # Send a notification through MailMoose. The visitor's address is
+            # Reply-To only; the verified UUCC address remains the sender.
+            api_key = os.environ.get("MAILMOOSE_API_KEY")
+            if api_key:
+                safe_name = escape(name)
+                safe_email = escape(email)
+                safe_subject = escape(subject)
+                safe_message = escape(message).replace("\\n", "<br>")
+                payload = {
+                    "from": os.environ.get("MAILMOOSE_FROM", "argon@uucc.org.np"),
+                    "to": ["argon@uucc.org.np"],
+                    "reply_to": email,
+                    "subject": f"Portfolio contact: {subject}",
+                    "body": (
+                        f"New contact form message from {name} ({email})\\n"
+                        f"Subject: {subject}\\n\\n{message}"
+                    ),
+                    "html": (
+                        f"<h2>New portfolio contact message</h2>"
+                        f"<p><strong>Name:</strong> {safe_name}</p>"
+                        f"<p><strong>Email:</strong> {safe_email}</p>"
+                        f"<p><strong>Subject:</strong> {safe_subject}</p>"
+                        f"<p><strong>Message:</strong><br>{safe_message}</p>"
+                    ),
+                    "campaign": "portfolio_contact",
+                    "confirmNewRecipient": True,
+                }
+                try:
+                    req = Request(
+                        "https://www.mailmoose.dev/api/v1/messages",
+                        data=json.dumps(payload).encode("utf-8"),
+                        headers={
+                            "Authorization": f"Bearer {api_key}",
+                            "Content-Type": "application/json",
+                        },
+                        method="POST",
+                    )
+                    with urlopen(req, timeout=12) as response:
+                        if response.status not in (200, 201):
+                            logging.error("MailMoose contact notification returned HTTP %s", response.status)
+                except (HTTPError, URLError, TimeoutError, OSError) as exc:
+                    logging.exception("MailMoose contact notification failed: %s", exc)
+            else:
+                logging.warning("MAILMOOSE_API_KEY is not configured; contact message saved without email notification.")
+
             flash("Thank you! Your message has been received.", "success")
             return redirect(url_for("main.contact"))
         flash("Please fill all fields.", "error")
